@@ -163,7 +163,7 @@ and `application_build_helper --build port/common/openssl` use this layout.
 Consumers declare this package in `_port.txt`:
 
 ```text
-externalize_build common/openssl
+externalize_build common/openssl/libssl
 ```
 
 Preparation uses `--install port/common/openssl` by default and `--build`
@@ -174,3 +174,11 @@ staging checks passed. OpenSSL and FFmpeg XP/MinGW32 MSVCRT profiles configured;
 CEF's XP skip was exercised. Upstream libraries and the CEF wrapper were not
 rebuilt as part of this repository-layout migration. ARM64 and actual
 ReactOS/Windows XP runtime execution remain unverified.
+
+### Component library references
+
+Select libcrypto instead when only cryptography is needed. libssl/_references.txt brings libcrypto transitively. Component folders contain metadata only; the root formula builds the SDK once. Runtime DLL names keep their upstream ABI qualifiers.
+
+Component path declarations and runtime closure were verified with the MSVC x64
+helper and 16 offline regression tests. Existing Release x64 SDK outputs were reused;
+this metadata change did not rebuild upstream libraries.
