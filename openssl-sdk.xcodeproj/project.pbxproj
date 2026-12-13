@@ -1,0 +1,116 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		59CF4E76C55B7F9F8A304D1F = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = ../../base/xcode/ExternalLibrary.xcconfig;
+			sourceTree = "<group>";
+		};
+		9E28998A4D6A2B6C8F893633 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.script.sh;
+			path = ../../base/xcode/provision-dylib.sh;
+			sourceTree = "<group>";
+		};
+		0236219621FD5A0E17B93CA8 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			baseConfigurationReference = 59CF4E76C55B7F9F8A304D1F;
+			buildSettings = {
+				PORT_PACKAGE = port/common/openssl;
+			};
+		};
+		FB9FD2EDC7172AEA972B21E5 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			baseConfigurationReference = 59CF4E76C55B7F9F8A304D1F;
+			buildSettings = {
+				PORT_PACKAGE = port/common/openssl;
+			};
+		};
+		2913483673105A1830E85C0C = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0236219621FD5A0E17B93CA8,
+				FB9FD2EDC7172AEA972B21E5,
+			);
+			defaultConfigurationName = Release;
+		};
+		32BFE94EEEAE65E7540B5ED0 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				SDKROOT = macosx;
+			};
+		};
+		41E6983441FC5DF94E600846 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				SDKROOT = macosx;
+			};
+		};
+		65C5A33047C1E05BE19F6CE2 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				32BFE94EEEAE65E7540B5ED0,
+				41E6983441FC5DF94E600846,
+			);
+			defaultConfigurationName = Release;
+		};
+		C503102D402192262F393AFD = {
+			isa = PBXGroup;
+			children = (
+				59CF4E76C55B7F9F8A304D1F,
+				9E28998A4D6A2B6C8F893633,
+			);
+			sourceTree = "<group>";
+		};
+		F0F706CF59CA5DF6579CEA8A = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = (
+				"$(SRCROOT)/../../base/xcode/provision-dylib.sh",
+			);
+			name = "Provision SDK";
+			outputPaths = ();
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "/bin/bash \"$SCRIPT_INPUT_FILE_0\" provision\n";
+		};
+		EE0433031219C7F542918293 = {
+			isa = PBXAggregateTarget;
+			name = openssl-sdk;
+			productName = openssl-sdk;
+			buildConfigurationList = 2913483673105A1830E85C0C;
+			buildPhases = (
+				F0F706CF59CA5DF6579CEA8A,
+			);
+			dependencies = ();
+		};
+		0E2A8CA4A53036013FCD5105 = {
+			isa = PBXProject;
+			targets = (
+				EE0433031219C7F542918293,
+			);
+			buildConfigurationList = 65C5A33047C1E05BE19F6CE2;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			mainGroup = C503102D402192262F393AFD;
+			knownRegions = (
+				en,
+				Base,
+			);
+			projectDirPath = "";
+			projectRoot = "";
+			projectReferences = ();
+		};
+	};
+	rootObject = 0E2A8CA4A53036013FCD5105;
+}

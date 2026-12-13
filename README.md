@@ -182,3 +182,26 @@ Select libcrypto instead when only cryptography is needed. libssl/_references.tx
 Component path declarations and runtime closure were verified with the MSVC x64
 helper and 16 offline regression tests. Existing Release x64 SDK outputs were reused;
 this metadata change did not rebuild upstream libraries.
+
+## macOS Xcode and CMake
+
+The macOS formula uses the same pinned OpenSSL source as modern Windows.
+It builds separate architecture slices with Perl and make, then stages the
+SDK with normalized `@rpath/libcrypto.dylib` and `@rpath/libssl.dylib`
+install names. It packages the public headers and both shared libraries.
+
+Choose `libcrypto/libcrypto.xcodeproj` or `libssl/libssl.xcodeproj` for the
+native products. The `ssl` target depends on `crypto`. The component
+targets share the provisioning target in `openssl-sdk.xcodeproj`.
+An app can embed the resulting products from Xcode’s products directory.
+
+With Xcode and CMake installed, run from the workspace root:
+
+```sh
+../operating_system/tool/bin/application_build_helper --build port/common/openssl \
+  arm64 Release --operating-system=macos \
+  "--store-root=$PWD/../operating_system/external_build/.store"
+```
+
+Use `arm64-x86_64` for a universal SDK. The helper installs the SDK under
+the sibling `operating_system/<configuration>` directory.

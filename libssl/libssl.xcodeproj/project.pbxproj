@@ -1,0 +1,173 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		08DC61C3C64E664C627DCEEA = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = ../../../base/xcode/ExternalLibrary.xcconfig;
+			sourceTree = "<group>";
+		};
+		11227B181A2489B977DE072C = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.script.sh;
+			path = ../../../base/xcode/provision-dylib.sh;
+			sourceTree = "<group>";
+		};
+		E5D9A30F7FBFD753C25ED109 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			baseConfigurationReference = 08DC61C3C64E664C627DCEEA;
+			buildSettings = {
+				PORT_PACKAGE = port/common/openssl;
+				PORT_WORKSPACE = "$(SRCROOT)/../../../..";
+			};
+		};
+		010290119279173659195335 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			baseConfigurationReference = 08DC61C3C64E664C627DCEEA;
+			buildSettings = {
+				PORT_PACKAGE = port/common/openssl;
+				PORT_WORKSPACE = "$(SRCROOT)/../../../..";
+			};
+		};
+		68BDE13B429154D647C17C36 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E5D9A30F7FBFD753C25ED109,
+				010290119279173659195335,
+			);
+			defaultConfigurationName = Release;
+		};
+		290762059DFE0FC78F2137C3 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				SDKROOT = macosx;
+			};
+		};
+		D2D5D153B1EA302D1E5B2D86 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				SDKROOT = macosx;
+			};
+		};
+		E28A245D533413C05571301F = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				290762059DFE0FC78F2137C3,
+				D2D5D153B1EA302D1E5B2D86,
+			);
+			defaultConfigurationName = Release;
+		};
+		3F59B0896080EFE797D6C6DF = {
+			isa = PBXGroup;
+			children = (
+				08DC61C3C64E664C627DCEEA,
+				11227B181A2489B977DE072C,
+				860F641A6DA898D063DDD484,
+				323157C119B4982B89DC15DE,
+			);
+			sourceTree = "<group>";
+		};
+		E338EF065930D96E134CC05F = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = (
+				"$(SRCROOT)/../../../base/xcode/provision-dylib.sh",
+			);
+			name = "Stage dynamic library";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "/bin/bash \"$SCRIPT_INPUT_FILE_0\" copy\n";
+		};
+		F656A47D4E1E63D46DD5D6DE = {
+			isa = PBXFileReference;
+			explicitFileType = compiled.mach-o.dylib;
+			includeInIndex = 0;
+			path = libssl.dylib;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		860F641A6DA898D063DDD484 = {
+			isa = PBXGroup;
+			name = Products;
+			children = (
+				F656A47D4E1E63D46DD5D6DE,
+			);
+			sourceTree = "<group>";
+		};
+		58FBA68363BF04B89D5B1D26 = {
+			isa = PBXNativeTarget;
+			name = ssl;
+			productName = ssl;
+			buildConfigurationList = 68BDE13B429154D647C17C36;
+			buildPhases = (
+				E338EF065930D96E134CC05F,
+			);
+			dependencies = (
+				8F804840E1C50530029FDE5B,
+			);
+			productType = com.apple.product-type.library.dynamic;
+			productReference = F656A47D4E1E63D46DD5D6DE;
+			buildRules = ();
+		};
+		323157C119B4982B89DC15DE = {
+			isa = PBXFileReference;
+			name = libcrypto.xcodeproj;
+			path = ../libcrypto/libcrypto.xcodeproj;
+			sourceTree = SOURCE_ROOT;
+			lastKnownFileType = wrapper.pb-project;
+		};
+		EB470CD8FB28F351B5373D1D = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 323157C119B4982B89DC15DE;
+			proxyType = 1;
+			remoteGlobalIDString = 35D0AF071421E460D3BB6A5F;
+			remoteInfo = crypto;
+		};
+		8F804840E1C50530029FDE5B = {
+			isa = PBXTargetDependency;
+			name = crypto;
+			targetProxy = EB470CD8FB28F351B5373D1D;
+		};
+		6EB95B20E448F5AC6B761193 = {
+			isa = PBXGroup;
+			name = Products;
+			children = ();
+			sourceTree = "<group>";
+		};
+		49AAA4A3B53C6083C6B5E842 = {
+			isa = PBXProject;
+			targets = (
+				58FBA68363BF04B89D5B1D26,
+			);
+			buildConfigurationList = E28A245D533413C05571301F;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			mainGroup = 3F59B0896080EFE797D6C6DF;
+			knownRegions = (
+				en,
+				Base,
+			);
+			projectDirPath = "";
+			projectRoot = "";
+			projectReferences = (
+				{
+					ProductGroup = 6EB95B20E448F5AC6B761193;
+					ProjectRef = 323157C119B4982B89DC15DE;
+				},
+			);
+			productRefGroup = 860F641A6DA898D063DDD484;
+		};
+	};
+	rootObject = 49AAA4A3B53C6083C6B5E842;
+}

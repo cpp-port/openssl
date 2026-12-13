@@ -1,0 +1,187 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		8AC34802E3ABF609F32552A0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6194469C4793D561BB6DF2D7 /* openssl-sdk.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = EE0433031219C7F542918293;
+			remoteInfo = "openssl-sdk";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1587E8234284D4DDD3FF1008 /* libcrypto.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libcrypto.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		28CEE8E894E10921AA4DEEFD /* ../../../base/xcode/ExternalLibrary.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = ../../../base/xcode/ExternalLibrary.xcconfig; sourceTree = "<group>"; };
+		6194469C4793D561BB6DF2D7 /* openssl-sdk.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = "openssl-sdk.xcodeproj"; path = "../openssl-sdk.xcodeproj"; sourceTree = SOURCE_ROOT; };
+		91B8E311E959D3B24C659533 /* ../../../base/xcode/provision-dylib.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "../../../base/xcode/provision-dylib.sh"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		01510D3446B9601356097CC9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		0790E6D30793194FD9A30D6A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1587E8234284D4DDD3FF1008 /* libcrypto.dylib */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		0794FEE0E500B4D9426ECF84 = {
+			isa = PBXGroup;
+			children = (
+				28CEE8E894E10921AA4DEEFD /* ../../../base/xcode/ExternalLibrary.xcconfig */,
+				91B8E311E959D3B24C659533 /* ../../../base/xcode/provision-dylib.sh */,
+				0790E6D30793194FD9A30D6A /* Products */,
+				6194469C4793D561BB6DF2D7 /* openssl-sdk.xcodeproj */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		35D0AF071421E460D3BB6A5F /* crypto */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E701DF0851AFA4EDF36D4B12 /* Build configuration list for PBXNativeTarget "crypto" */;
+			buildPhases = (
+				05598FC06B499C595C1BACDB /* Stage dynamic library */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				074ECBD6E19FFD2375C96DB8 /* PBXTargetDependency */,
+			);
+			name = crypto;
+			productName = crypto;
+			productReference = 1587E8234284D4DDD3FF1008 /* libcrypto.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CDBEB6123334BA26323AEE37 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+			};
+			buildConfigurationList = D327D93E9DD1F3D44DD78B30 /* Build configuration list for PBXProject "libcrypto" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 0794FEE0E500B4D9426ECF84;
+			productRefGroup = 0790E6D30793194FD9A30D6A /* Products */;
+			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = 01510D3446B9601356097CC9 /* Products */;
+					ProjectRef = 6194469C4793D561BB6DF2D7 /* openssl-sdk.xcodeproj */;
+				},
+			);
+			projectRoot = "";
+			targets = (
+				35D0AF071421E460D3BB6A5F /* crypto */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		05598FC06B499C595C1BACDB /* Stage dynamic library */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/../../../base/xcode/provision-dylib.sh",
+			);
+			name = "Stage dynamic library";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "/bin/bash \"$SCRIPT_INPUT_FILE_0\" copy\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		074ECBD6E19FFD2375C96DB8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "openssl-sdk";
+			targetProxy = 8AC34802E3ABF609F32552A0 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		38325BF6FA1972E56D2905C0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 28CEE8E894E10921AA4DEEFD /* ../../../base/xcode/ExternalLibrary.xcconfig */;
+			buildSettings = {
+				PORT_PACKAGE = port/common/openssl;
+				PORT_WORKSPACE = "$(SRCROOT)/../../../..";
+			};
+			name = Release;
+		};
+		55084C651DDB5D241AC88874 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		9287916C7D3A014F2041A94A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		CF13A13C1BB0CF86AB034CEF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 28CEE8E894E10921AA4DEEFD /* ../../../base/xcode/ExternalLibrary.xcconfig */;
+			buildSettings = {
+				PORT_PACKAGE = port/common/openssl;
+				PORT_WORKSPACE = "$(SRCROOT)/../../../..";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D327D93E9DD1F3D44DD78B30 /* Build configuration list for PBXProject "libcrypto" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9287916C7D3A014F2041A94A /* Debug */,
+				55084C651DDB5D241AC88874 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E701DF0851AFA4EDF36D4B12 /* Build configuration list for PBXNativeTarget "crypto" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CF13A13C1BB0CF86AB034CEF /* Debug */,
+				38325BF6FA1972E56D2905C0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = CDBEB6123334BA26323AEE37 /* Project object */;
+}
