@@ -81,8 +81,8 @@
 			name = "Provision SDK";
 			outputPaths = (
 				"$(DERIVED_FILE_DIR)/provision_sdk.stamp",
-				"$(PORT_WORKSPACE)/../operating_system/$(CONFIGURATION)/library/libcrypto.dylib",
-				"$(PORT_WORKSPACE)/../operating_system/$(CONFIGURATION)/library/libssl.dylib",
+				"$(PORT_WORKSPACE)/../operating_system/storage-macos/$(CONFIGURATION)/library/libcrypto.dylib",
+				"$(PORT_WORKSPACE)/../operating_system/storage-macos/$(CONFIGURATION)/library/libssl.dylib",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/bash;

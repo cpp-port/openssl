@@ -80,7 +80,7 @@
 			files = ();
 			inputPaths = (
 				"$(SRCROOT)/../../../base/xcode/provision-dylib.sh",
-				"$(PORT_WORKSPACE)/../operating_system/$(CONFIGURATION)/library/$(EXECUTABLE_PATH)",
+				"$(PORT_WORKSPACE)/../operating_system/storage-macos/$(CONFIGURATION)/library/$(EXECUTABLE_PATH)",
 			);
 			name = "Stage dynamic library";
 			outputPaths = (
