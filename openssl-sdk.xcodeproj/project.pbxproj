@@ -72,14 +72,18 @@
 		};
 		F0F706CF59CA5DF6579CEA8A = {
 			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
+			dependencyFile = "$(DERIVED_FILE_DIR)/provision_sdk.d";
 			files = ();
 			inputPaths = (
 				"$(SRCROOT)/../../base/xcode/provision-dylib.sh",
 			);
 			name = "Provision SDK";
-			outputPaths = ();
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/provision_sdk.stamp",
+				"$(PORT_WORKSPACE)/../operating_system/$(CONFIGURATION)/library/libcrypto.dylib",
+				"$(PORT_WORKSPACE)/../operating_system/$(CONFIGURATION)/library/libssl.dylib",
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/bash;
 			shellScript = "/bin/bash \"$SCRIPT_INPUT_FILE_0\" provision\n";
